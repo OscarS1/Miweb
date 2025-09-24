@@ -1,0 +1,299 @@
+/* === Reset básico === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === General === */
+html {
+    scroll-behavior: smooth; /* desplazamiento suave */
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* === Header === */
+header {
+    background: #004080; /* azul */
+    padding: 0;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: sticky;   /* se queda pegado */
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    background: #fff; /* fondo blanco */
+    color: #004080;   /* texto azul */
+    padding: 12px; /* reducido */
+    margin: 0;
+    text-align: center;
+    font-size: 1.6rem; /* más pequeño */
+    font-weight: bold;
+    border-bottom: 2px solid #004080;
+    position: relative;
+    z-index: 1001;
+}
+
+/* === Navegación === */
+nav {
+    position: sticky; /* menú se mantiene visible */
+    top: 60px; /* altura ajustada al h1 */
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #004080;
+    margin: 0;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    display: block;
+    padding: 12px 18px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+nav ul li a:hover {
+    background: orange;
+    color: #000;
+}
+
+/* Submenús */
+nav ul li ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #004080;
+    display: none;
+    min-width: 200px;
+    z-index: 1000;
+    text-align: left;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+nav ul li:hover ul {
+    display: block;
+}
+
+nav ul li ul li a {
+    padding: 10px 15px;
+    font-size: 0.95rem;
+}
+
+/* === Main y Sections === */
+main {
+    padding: 20px;
+}
+
+section {
+    background: #fff;
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+    /* 👇 Ajuste para que el menú no tape las secciones */
+    scroll-margin-top: 120px; /* header (60px) + nav (~60px) */
+}
+
+/* === Tabla centrada, más pequeña === */
+table {
+    width: 70%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: left;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+table th {
+    background: #004080;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    font-size: 0.95rem;
+}
+
+/* filas alternadas */
+table tr:nth-child(even) {
+    background: #ffe0b3;
+}
+table tr:nth-child(odd) td {
+    background: #e6f0ff;
+}
+
+/* === Footer === */
+footer {
+    background: #444;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    box-shadow: 0 -3px 8px rgba(0,0,0,0.25);
+}
+
+/* === Centrar videos (iframes) === */
+iframe {
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* === Summary / Details mejorados === */
+details {
+    margin: 15px auto;
+    max-width: 800px;
+    background: #f4f7fb;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+summary {
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #004080;
+    background: #e6f0ff;
+    cursor: pointer;
+    list-style: none;
+    transition: all 0.3s ease;
+}
+
+summary:hover {
+    background: #d1e0ff;
+    color: #000;
+}
+
+details[open] summary {
+    background: #004080;
+    color: #fff;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Contenido interno de details */
+details > *:not(summary) {
+    padding: 15px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* === Listas mejoradas === */
+section ol, section ul {
+    margin: 15px auto;
+    padding: 15px 30px;
+    max-width: 800px;
+    background: #fdfdfd;
+    border-left: 5px solid #004080;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+section ol li, section ul li {
+    margin: 8px 0;
+    line-height: 1.5;
+    padding-left: 5px;
+}
+
+/* Numeración personalizada en ol */
+section ol {
+    counter-reset: item;
+}
+section ol li {
+    list-style: none;
+    counter-increment: item;
+    position: relative;
+}
+section ol li::before {
+    content: counter(item) ".";
+    position: absolute;
+    left: -25px;
+    color: #004080;
+    font-weight: bold;
+}
+
+/* === Responsividad === */
+@media (max-width: 992px) {
+    header h1 {
+        font-size: 1.4rem;
+        padding: 10px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    nav ul li a {
+        padding: 10px;
+    }
+
+    table {
+        width: 90%;
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.2rem;
+        padding: 8px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        font-size: 0.9rem;
+    }
+
+    section {
+        padding: 15px;
+        margin: 15px;
+    }
+
+    iframe {
+        width: 100%;  /* videos se adaptan */
+        height: auto;
+    }
+
+    table {
+        width: 100%;  /* tabla ocupa todo el ancho */
+        font-size: 0.85rem;
+    }
+
+    table th, table td {
+        padding: 8px;
+    }
+}
+
+
